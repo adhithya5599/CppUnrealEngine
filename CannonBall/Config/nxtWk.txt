@@ -1,0 +1,28 @@
+Collision
+https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine
+
+Traces with Raycasts
+https://dev.epicgames.com/documentation/en-us/unreal-engine/traces-with-raycasts-in-unreal-engine
+
+Physics Components
+https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-components-in-unreal-engine
+
+Physics Constraint Component User Guide
+https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-constraint-component-user-guide-in-unreal-engine
+
+Using the OnHit Event
+https://dev.epicgames.com/documentation/en-us/unreal-engine/using-the-onhit-event
+
+
+//////////////////////////////
+Movement and Input
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+Input
+https://dev.epicgames.com/documentation/en-us/unreal-engine/input-in-unreal-engine
+
+Setting Up Character Movement
+https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-character-movement#creatinganewproject
+
+Respawning a Player Character
+https://dev.epicgames.com/documentation/en-us/unreal-engine/respawning-a-player-character
