@@ -1,0 +1,40 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Weapon.generated.h"
+
+class USphereComponent;
+
+UCLASS()
+class CHARACTERANIMATIONS_API AWeapon : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	// Sets default values for this actor's properties
+	AWeapon();
+
+protected:
+	// Called when the game starts or when spawned
+	virtual void BeginPlay() override;
+
+public:
+	// Called every frame
+	virtual void Tick(float DeltaTime) override;
+	virtual void NotifyActorBeginOverlap(AActor* OverlappingActor) override;
+
+	UPROPERTY(VisibleAnywhere)
+	USceneComponent* sceneRoot;
+
+	UPROPERTY(VisibleAnywhere)
+	USkeletalMeshComponent* weaponMesh;
+
+	void PullTrigger();
+
+private:
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<USphereComponent> SphereCollision;
+
+	float BulletsValue = 200.f;
+};
