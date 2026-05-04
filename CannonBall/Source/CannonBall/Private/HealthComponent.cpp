@@ -1,0 +1,38 @@
+#include "HealthComponent.h"
+
+void UHealthComponent::BeginPlay()
+{
+    Super::BeginPlay();
+
+    // Start alive at full health.
+    Health = MaxHealth;
+}
+
+void UHealthComponent::ApplyDamage(float Amount)
+{
+    // Early-outs:
+    // - If Amount <= 0, ignore (no negative healing here)
+    // - If already dead (Health <= 0), ignore to prevent duplicate events
+    if (Amount <= 0 || Health <= 0)
+        return;
+
+    // Subtract and clamp:
+    // - NewHealth = max(0, Health - Amount)
+    // - Detect the transition from >0 to ==0 (so OnZeroHealth fires exactly once)
+    float NewHealth = FMath::Max(0.f, Health - Amount);
+
+    // Assign Health = NewHealth
+    Health = NewHealth;
+
+    // If just reached 0, broadcast the death event:
+    // - OnZeroHealth.Broadcast();
+    if (Health <= 0.f)
+    {
+        OnZeroHealth.Broadcast();
+    }
+    
+    //
+    // Notes:
+    //   - Keep this component generic (no Destroy calls here). The owning Actor decides
+    //     what death means (e.g., swap mesh, spawn VFX, then Destroy in the Actor).
+}
